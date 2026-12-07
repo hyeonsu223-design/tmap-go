@@ -57,7 +57,7 @@
   .hint b { color: #d6d9de; font-weight: 700; }
   .err { display: none; font-size: 14px; line-height: 1.6; color: #ffb4b4; background: #33242a; border: 1px solid #542f38; border-radius: 12px; padding: 14px; }
   .muted { display: none; }
-  .badge { display: inline-block; font-size: 11px; color: #0f73f5; background: rgba(15,115,245,.14); border-radius: 999px; padding: 3px 9px; margin-left: 6px; vertical-align: 4px; }
+  .badge { display: inline-block; font-size: 11px; color: #0f73f5; background: rgba(15,115,245,.14); border-radius: 999px; padding: 3px 9px; margin-left: 6px; vertical-align: 2px; }
 </style>
 </head>
 <body>
@@ -80,11 +80,25 @@
 <script>
 (function () {
   var qs = new URLSearchParams(location.search);
+
+  // 값이 있는 첫 번째 파라미터를 고른다(별칭 허용)
+  function firstOf() {
+    for (var i = 0; i < arguments.length; i++) {
+      var v = arguments[i];
+      if (v !== null && v !== undefined && String(v).trim() !== "") return v;
+    }
+    return null;
+  }
+
+  // 이름 정제: 공백 정리
   function clean(v) { return (v || "").replace(/\s+/g, " ").trim(); }
 
-  var name = clean(qs.get("name"));
-  var lat = clean(qs.get("lat"));
-  var lon = clean(qs.get("lon") || qs.get("lng"));
+  // 숫자 값 정제: 숫자·마침표·마이너스만 남긴다 (공백, 쉼표, °, N, E 등 제거)
+  function num(v) { return (v || "").replace(/[^0-9.\-]/g, ""); }
+
+  var name = clean(firstOf(qs.get("name"), qs.get("title"), qs.get("goalname"), qs.get("q")));
+  var latRaw = num(firstOf(qs.get("lat"), qs.get("latitude"), qs.get("y")));
+  var lonRaw = num(firstOf(qs.get("lon"), qs.get("lng"), qs.get("longitude"), qs.get("x")));
 
   var destName = document.getElementById("destName");
   var destCoords = document.getElementById("destCoords");
@@ -93,9 +107,6 @@
   var altBtn = document.getElementById("altBtn");
   var kakaoBtn = document.getElementById("kakaoBtn");
   var hintBox = document.getElementById("hintBox");
-
-  var latOk = /^-?\d{1,3}(\.\d+)?$/.test(lat) && Math.abs(parseFloat(lat)) <= 90;
-  var lonOk = /^-?\d{1,3}(\.\d+)?$/.test(lon) && Math.abs(parseFloat(lon)) <= 180;
 
   function fail(msg) {
     destName.textContent = "목적지 정보 없음";
@@ -108,14 +119,39 @@
     errBox.textContent = msg;
   }
 
-  if (!latOk || !lonOk) {
+  var numRe = /^-?\d+(\.\d+)?$/;
+  var latNum = numRe.test(latRaw) ? parseFloat(latRaw) : NaN;
+  var lonNum = numRe.test(lonRaw) ? parseFloat(lonRaw) : NaN;
+
+  if (isNaN(latNum) || isNaN(lonNum)) {
     fail("주소에 name, lat, lon(또는 lng) 값이 함께 있어야 합니다. 예: ?name=단원병원&lat=37.3210&lon=126.8300");
     return;
   }
+
+  // 한국 좌표에서 위경도가 뒤바뀐 경우 자동으로 맞바꿈
+  var swapped = false;
+  if (latNum >= 120 && latNum <= 135 && lonNum >= 30 && lonNum <= 45) {
+    var t = latNum;
+    latNum = lonNum;
+    lonNum = t;
+    swapped = true;
+  }
+
+  if (Math.abs(latNum) > 90 || Math.abs(lonNum) > 180) {
+    fail("위도·경도 값이 올바르지 않습니다. 예: ?name=단원병원&lat=37.3210&lon=126.8300");
+    return;
+  }
+
   if (!name) name = "목적지";
 
+  // 위경도를 표준 표기로 고정(불필요한 0 제거)
+  var lat = String(parseFloat(latNum.toFixed(7)));
+  var lon = String(parseFloat(lonNum.toFixed(7)));
+  latNum = parseFloat(lat);
+  lonNum = parseFloat(lon);
+
   var encName = encodeURIComponent(name);
-  var encShort = encodeURIComponent(name.replace(/\s+/g, " ").slice(0, 60));
+  var encShort = encodeURIComponent(name.slice(0, 60));
 
   var ua = navigator.userAgent || "";
   var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
@@ -131,6 +167,12 @@
 
   destName.textContent = name;
   destCoords.textContent = lat + ", " + lon;
+  if (swapped) {
+    var badge = document.createElement("span");
+    badge.className = "badge";
+    badge.textContent = "위경도 자동 보정";
+    destCoords.appendChild(badge);
+  }
 
   var primary, secondary;
   if (isIOS) {
