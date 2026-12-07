@@ -84,7 +84,7 @@
 
   var name = clean(qs.get("name"));
   var lat = clean(qs.get("lat"));
-  var lon = clean(qs.get("lon"));
+  var lon = clean(qs.get("lon") || qs.get("lng"));
 
   var destName = document.getElementById("destName");
   var destCoords = document.getElementById("destCoords");
@@ -109,7 +109,7 @@
   }
 
   if (!latOk || !lonOk) {
-    fail("주소에 name, lat, lon 값이 함께 있어야 합니다. 예: ?name=단원병원&lat=37.3210&lon=126.8300");
+    fail("주소에 name, lat, lon(또는 lng) 값이 함께 있어야 합니다. 예: ?name=단원병원&lat=37.3210&lon=126.8300");
     return;
   }
   if (!name) name = "목적지";
