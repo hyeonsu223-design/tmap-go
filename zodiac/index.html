@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 정미년(丁未年) 12띠별 무료 신년운세 · 대박띠·주의띠 1초 조회</title>
+  <meta name="description" content="2027년 정미년(붉은 양의 해) 12띠별 총운·재물운·연애운·삼재 여부를 1초 만에 무료로 확인하세요." />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card2: #263449;
+      --gold: #f5c451;
+      --gold-soft: #fde68a;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --accent: #ef4444;
+      --ok: #22c55e;
+      --border: rgba(245, 196, 81, 0.28);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+      background: radial-gradient(circle at top, #1e293b 0%, #0b1120 70%);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      padding: 18px 14px 48px;
+    }
+    .wrap { max-width: 520px; margin: 0 auto; }
+    .badge {
+      display: inline-block;
+      background: rgba(245, 196, 81, 0.14);
+      border: 1px solid var(--border);
+      color: var(--gold-soft);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    header { text-align: center; margin-bottom: 18px; }
+    h1 { font-size: 24px; font-weight: 800; line-height: 1.3; margin-bottom: 8px; }
+    h1 span { color: var(--gold); }
+    .sub { font-size: 13.5px; color: var(--muted); }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+    }
+    .grid12 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .zbtn {
+      background: var(--card2);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      color: var(--text);
+      padding: 10px 4px;
+      cursor: pointer;
+      text-align: center;
+      transition: transform 0.12s, border-color 0.15s, background 0.15s;
+    }
+    .zbtn:hover, .zbtn.active {
+      border-color: var(--gold);
+      background: rgba(245, 196, 81, 0.16);
+      transform: translateY(-2px);
+    }
+    .zbtn .emo { font-size: 22px; display: block; margin-bottom: 2px; }
+    .zbtn .nm { font-size: 13px; font-weight: 700; display: block; }
+    .zbtn .han { font-size: 11px; color: var(--muted); }
+    .result { display: none; animation: fadeIn 0.25s ease; }
+    .result.show { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .res-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+    }
+    .res-title { font-size: 19px; font-weight: 800; color: var(--gold); }
+    .tag {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .tag-great { background: rgba(34, 197, 94, 0.18); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.4); }
+    .tag-good { background: rgba(245, 196, 81, 0.18); color: var(--gold-soft); border: 1px solid var(--border); }
+    .tag-care { background: rgba(239, 68, 68, 0.18); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.4); }
+    .years { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+    .summary { font-size: 14.5px; margin-bottom: 12px; color: #f1f5f9; }
+    .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+    .metric {
+      background: rgba(15, 23, 42, 0.65);
+      border-radius: 10px;
+      padding: 9px 6px;
+      text-align: center;
+    }
+    .metric .ml { font-size: 11px; color: var(--muted); }
+    .metric .mv { font-size: 15px; font-weight: 800; color: var(--gold); margin-top: 2px; }
+    .tip-box {
+      background: rgba(245, 196, 81, 0.08);
+      border-left: 3px solid var(--gold);
+      padding: 10px 12px;
+      border-radius: 0 10px 10px 0;
+      font-size: 13px;
+      color: var(--gold-soft);
+      margin-bottom: 14px;
+    }
+    .lock-box {
+      background: linear-gradient(135deg, #1e293b 0%, #312e81 100%);
+      border: 1px solid var(--gold);
+      border-radius: 14px;
+      padding: 14px;
+      margin-top: 12px;
+    }
+    .lock-box h3 { font-size: 15px; font-weight: 800; color: var(--gold); margin-bottom: 6px; }
+    .lock-box p { font-size: 13px; color: #e2e8f0; margin-bottom: 10px; }
+    .btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 14.5px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      margin-bottom: 8px;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-primary { background: linear-gradient(90deg, #f5c451, #fbbf24); color: #0f172a; }
+    .btn-secondary { background: rgba(255, 255, 255, 0.1); color: #f8fafc; border: 1px solid rgba(255, 255, 255, 0.2); }
+    .btn-share { background: #10b981; color: #06281e; }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: var(--gold-soft);
+      border: 1px solid var(--gold);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      display: none;
+      z-index: 99;
+    }
+    .nav-links {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .nav-links a {
+      flex: 1;
+      text-align: center;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--gold-soft);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 9px 6px;
+      border-radius: 10px;
+      text-decoration: none;
+    }
+    footer {
+      margin-top: 18px;
+      font-size: 11.5px;
+      color: #94a3b8;
+      text-align: center;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <span class="badge">2027 정미년(丁未年) · 붉은 양의 해</span>
+      <h1>내 띠 눌러 <span>1초 만에 보는</span><br/>2027 신년운세 · 대박띠 조회</h1>
+      <p class="sub">가입·로그인 없이 띠만 탭하면 2027년 총운·재물운·주의포인트를 바로 확인합니다.</p>
+    </header>
+
+    <section class="card">
+      <div style="font-size:13.5px; font-weight:700; color:#fde68a;">▼ 본인 또는 궁금한 사람의 띠를 선택하세요</div>
+      <div class="grid12" id="zodiacGrid"></div>
+    </section>
+
+    <section class="card result" id="resultCard" aria-live="polite">
+      <div class="res-head">
+        <div class="res-title" id="resTitle"></div>
+        <span class="tag" id="resTag"></span>
+      </div>
+      <div class="years" id="resYears"></div>
+      <p class="summary" id="resSummary"></p>
+      <div class="metrics">
+        <div class="metric"><div class="ml">재물·수입운</div><div class="mv" id="mWealth"></div></div>
+        <div class="metric"><div class="ml">직장·사업운</div><div class="mv" id="mCareer"></div></div>
+        <div class="metric"><div class="ml">인연·연애운</div><div class="mv" id="mLove"></div></div>
+      </div>
+      <div class="tip-box" id="resTip"></div>
+
+      <button class="btn btn-share" id="shareBtn" type="button">친구·연인에게 내 2027 띠별 운세 결과 공유하기</button>
+
+      <div class="lock-box">
+        <h3>잠깐! 같은 띠라도 '태어난 날(일주)'에 따라 정반대입니다</h3>
+        <p>띠(연지)는 사주 8글자 중 단 1글자일 뿐입니다. 내 생년월일시 기준 <strong>1~12월 월별 흐름 · 재물/이직 타이밍 · 개인 고민 1줄 해답</strong>까지 5분 만에 이메일 PDF로 받아보세요.</p>
+        <a class="btn btn-primary" id="ctaLittly" href="https://litt.ly/myeongnijeongbon" target="_blank" rel="noopener">2027 정미년 맞춤 사주 PDF 바로 받기 (10,000원~)</a>
+        <a class="btn btn-secondary" id="ctaFree" href="https://litt.ly/myeongnijeongbon">먼저 10초 무료 사주·오행 맛보기 →</a>
+      </div>
+    </section>
+
+    <div class="nav-links">
+      <a id="navHub" href="https://litt.ly/myeongnijeongbon">전체 메뉴 허브</a>
+      <a id="navFree" href="https://litt.ly/myeongnijeongbon">10초 무료 사주</a>
+      <a id="navGunghap" href="https://litt.ly/myeongnijeongbon">무료 2인 궁합</a>
+    </div>
+
+    <footer>
+      ※ 본 페이지는 2027년 정미년(丁未年) 지지(未)와 12지지의 전통 명리 관계(삼합·육합·충·형·파·해)를 바탕으로 제작된 오락·자기성찰 참고용 콘텐츠입니다. 투자·건강·법률 등 중요 의사결정의 근거로 사용하지 마세요.
+    </footer>
+  </div>
+
+  <div class="toast" id="toast">링크가 복사되었습니다! 카톡이나 스레드에 바로 붙여넣으세요.</div>
+
+  <script>
+    const CHANNEL_URLS = {
+      littly: "https://litt.ly/myeongnijeongbon"
+    };
+
+    const ZODIAC_DATA = [
+      { key: "rat", emo: "🐭", name: "쥐띠", han: "子", years: "2008 · 1996 · 1984 · 1972 · 1960", badge: "주의·내실", cls: "tag-care",
+        wealth: "74점", career: "78점", love: "72점",
+        summary: "2027년 미(未)와 자미 원진·해(害) 기운이 스치는 해입니다. 무리한 확장이나 보증·충동 투자만 피하면 기존 자리에서 단단하게 실속을 챙길 수 있습니다.",
+        tip: "핵심 팁: 상반기 신규 계약·금전 거래는 반드시 서면 확인! 하반기부터 문서·자격 운이 열립니다." },
+      { key: "ox", emo: "🐮", name: "소띠", han: "丑", years: "2009 · 1997 · 1985 · 1973 · 1961", badge: "변화·돌파", cls: "tag-care",
+        wealth: "79점", career: "84점", love: "75점",
+        summary: "축미충(丑未沖)으로 이사·이직·업무 전환 등 큰 변화가 들어오는 해입니다. 변화를 두려워하기보다 먼저 낡은 습관과 비효율을 정리하면 전화위복이 됩니다.",
+        tip: "핵심 팁: 가만히 버티기보다 이직·부서 이동·사업 구조 개편처럼 능동적 변화로 충(沖)의 기운을 쓰세요." },
+      { key: "tiger", emo: "🐯", name: "호랑이띠", han: "寅", years: "2010 · 1998 · 1986 · 1974 · 1962", badge: "상승·확장", cls: "tag-good",
+        wealth: "86점", career: "88점", love: "83점",
+        summary: "정미년의 불(丁)과 흙(未)이 호랑이띠의 추진력을 결과물로 바꿔주는 해입니다. 그동안 준비해 온 프로젝트·부업·자격증이 수익으로 연결되기 좋습니다.",
+        tip: "핵심 팁: 4~7월 사이 협업 제안이나 신규 수입원 기회를 적극적으로 잡으세요." },
+      { key: "rabbit", emo: "🐰", name: "토끼띠", han: "卯", years: "2011 · 1999 · 1987 · 1975 · 1963", badge: "대박 삼합 TOP", cls: "tag-great",
+        wealth: "94점", career: "92점", love: "91점",
+        summary: "해묘미(亥卯未) 목국 삼합이 강하게 들어오는 2027년 대표 길운 띠입니다. 귀인 도움과 인맥 확장이 두드러지며 재물·승진·연애 모두 탄력을 받습니다.",
+        tip: "핵심 팁: 혼자 고민하지 말고 외부 모임·네트워킹·제안서 발송을 늘릴수록 성과가 배가 됩니다." },
+      { key: "dragon", emo: "🐲", name: "용띠", han: "辰", years: "2012 · 2000 · 1988 · 1976 · 1964", badge: "안정·축적", cls: "tag-good",
+        wealth: "83점", career: "82점", love: "80점",
+        summary: "같은 토(土) 기운이 만나 기반이 두터워지는 해입니다. 단기 대박보다 부동산·장기 저축·전문성 축적처럼 시간이 편이 되어주는 선택이 유리합니다.",
+        tip: "핵심 팁: 주변 사람의 말에 흔들리지 말고 나만의 현금흐름 루틴을 고정하세요." },
+      { key: "snake", emo: "🐍", name: "뱀띠", han: "巳", years: "2013 · 2001 · 1989 · 1977 · 1965", badge: "화기 상승", cls: "tag-good",
+        wealth: "85점", career: "87점", love: "86점",
+        summary: "사오미(巳午未) 방합의 흐름 속에서 존재감과 표현력이 돋보이는 해입니다. 영업·콘텐츠·프리랜서·발표 업무에서 좋은 평가를 얻기 쉽습니다.",
+        tip: "핵심 팁: 과열로 인한 번아웃만 경계하고, 수면·체력 관리와 함께 속도를 조절하세요." },
+      { key: "horse", emo: "🐴", name: "말띠", han: "午", years: "2014 · 2002 · 1990 · 1978 · 1966", badge: "대박 육합 TOP", cls: "tag-great",
+        wealth: "93점", career: "94점", love: "92점",
+        summary: "오미(午未) 육합으로 2027년 정미년과 가장 찰떡궁합인 띠입니다. 막혀 있던 계약·시험·인간관계가 자연스럽게 풀리며 중심 무대에 서게 됩니다.",
+        tip: "핵심 팁: 미뤄둔 목표를 1~3월 안에 바로 착수하세요. 상반기 실행력이 연말 자산으로 돌아옵니다." },
+      { key: "goat", emo: "🐑", name: "양띠", han: "未", years: "2015 · 2003 · 1991 · 1979 · 1967", badge: "본명년·주도", cls: "tag-good",
+        wealth: "82점", career: "85점", love: "81점",
+        summary: "자신의 해(정미년 본명년)를 맞아 주도권이 강해집니다. 책임과 선택의 순간이 많아지지만, 남 눈치 보지 않고 본인 기준을 세우면 한 단계 도약합니다.",
+        tip: "핵심 팁: 고집으로 인한 마찰만 줄이고, 핵심 목표 2가지에 에너지를 집중하세요." },
+      { key: "monkey", emo: "🐵", name: "원숭이띠", han: "申", years: "2016 · 2004 · 1992 · 1980 · 1968", badge: "실속·정비", cls: "tag-good",
+        wealth: "84점", career: "86점", love: "79점",
+        summary: "토생금(土生金)의 생조를 받아 실력과 자격·커리어 내공이 쌓이는 해입니다. 화려한 겉치레보다 전문 기술·수익 파이프라인 정비에 최적기입니다.",
+        tip: "핵심 팁: 하반기(8~11월)에 승부수가 들어오니 상반기에 체력과 자금을 비축해 두세요." },
+      { key: "rooster", emo: "🐔", name: "닭띠", han: "酉", years: "2017 · 2005 · 1993 · 1981 · 1969", badge: "결실·인정", cls: "tag-good",
+        wealth: "87점", career: "89점", love: "84점",
+        summary: "정미년의 따뜻한 흙과 불이 닭띠의 섬세함을 빛내주는 해입니다. 직장 내 승진·평가나 1인 사업의 브랜드 신뢰도가 올라가며 고정 수입이 커집니다.",
+        tip: "핵심 팁: 완벽주의 때문에 출시를 미루지 마세요. 80% 완성도로 먼저 시장에 내놓는 쪽이 이깁니다." },
+      { key: "dog", emo: "🐶", name: "개띠", han: "戌", years: "2018 · 2006 · 1994 · 1982 · 1970", badge: "조율·점검", cls: "tag-care",
+        wealth: "77점", career: "80점", love: "76점",
+        summary: "술미형(戌未刑)이 작용해 사소한 오해나 계약 조건 다툼이 생기기 쉬운 해입니다. 꼼꼼한 점검 습관만 지키면 손실을 막고 오히려 신뢰를 얻습니다.",
+        tip: "핵심 팁: 감정적인 즉답을 피하고, 돈·계약·일정은 하루 지난 뒤 다시 확인하세요." },
+      { key: "pig", emo: "🐷", name: "돼지띠", han: "亥", years: "2019 · 2007 · 1995 · 1983 · 1971", badge: "대박 삼합 TOP", cls: "tag-great",
+        wealth: "92점", career: "90점", love: "93점",
+        summary: "해묘미(亥卯未) 삼합으로 토끼띠·말띠와 함께 2027년 최상위 길운을 받는 띠입니다. 귀인운과 재물 순환이 원활해 새로운 도전이 기대 이상으로 풀립니다.",
+        tip: "핵심 팁: 좋은 운일수록 현금 흐름 기록을 남기세요. 들어온 재물을 지키는 시스템이 관건입니다." }
+    ];
+
+    function withUtm(url, extra) {
+      const sp = new URLSearchParams(window.location.search);
+      const out = new URL(url, window.location.href);
+      ["utm_source", "utm_medium", "utm_campaign"].forEach(k => {
+        if (sp.get(k)) out.searchParams.set(k, sp.get(k));
+      });
+      if (extra) {
+        Object.keys(extra).forEach(k => out.searchParams.set(k, extra[k]));
+      }
+      return out.toString();
+    }
+
+    const grid = document.getElementById("zodiacGrid");
+    const resultCard = document.getElementById("resultCard");
+    let currentItem = null;
+
+    ZODIAC_DATA.forEach(item => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "zbtn";
+      btn.dataset.key = item.key;
+      btn.innerHTML = `<span class="emo">${item.emo}</span><span class="nm">${item.name}</span><span class="han">(${item.han})</span>`;
+      btn.addEventListener("click", () => selectZodiac(item.key));
+      grid.appendChild(btn);
+    });
+
+    function selectZodiac(key) {
+      const item = ZODIAC_DATA.find(x => x.key === key);
+      if (!item) return;
+      currentItem = item;
+      document.querySelectorAll(".zbtn").forEach(b => b.classList.toggle("active", b.dataset.key === key));
+      document.getElementById("resTitle").textContent = `${item.emo} 2027 ${item.name}(${item.han}) 운세`;
+      const tag = document.getElementById("resTag");
+      tag.textContent = item.badge;
+      tag.className = `tag ${item.cls}`;
+      document.getElementById("resYears").textContent = `대표 출생연도: ${item.years}`;
+      document.getElementById("resSummary").textContent = item.summary;
+      document.getElementById("mWealth").textContent = item.wealth;
+      document.getElementById("mCareer").textContent = item.career;
+      document.getElementById("mLove").textContent = item.love;
+      document.getElementById("resTip").textContent = item.tip;
+      document.getElementById("ctaLittly").href = withUtm(CHANNEL_URLS.littly, { utm_content: "zodiac_" + item.key });
+      document.getElementById("ctaFree").href = withUtm(CHANNEL_URLS.littly, { utm_content: "zodiac_free_" + item.key });
+      resultCard.classList.add("show");
+      resultCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    document.getElementById("shareBtn").addEventListener("click", async () => {
+      const label = currentItem ? `${currentItem.name} (${currentItem.badge})` : "12띠별 운세";
+      const shareUrl = withUtm(window.location.href.split("?")[0], { z: currentItem ? currentItem.key : "" });
+      const text = `[2027 정미년 내 띠 운세] ${label} 확인했어요! 너도 1초 만에 확인해봐 👉 ${shareUrl}`;
+      if (navigator.share) {
+        try { await navigator.share({ title: "2027 정미년 12띠별 무료 운세", text, url: shareUrl }); return; } catch (_) {}
+      }
+      try {
+        await navigator.clipboard.writeText(text);
+        const t = document.getElementById("toast");
+        t.style.display = "block";
+        setTimeout(() => { t.style.display = "none"; }, 2400);
+      } catch (_) {
+        window.prompt("아래 링크를 복사해 공유하세요:", shareUrl);
+      }
+    });
+
+    // Preserve UTM on bottom nav links & auto-open ?z= param
+    ["navHub", "navFree", "navGunghap"].forEach(id => {
+      const el = document.getElementById(id);
+      el.href = withUtm(el.getAttribute("href"));
+    });
+    const initZ = new URLSearchParams(window.location.search).get("z");
+    if (initZ) selectZodiac(initZ);
+  </script>
+</body>
+</html>
