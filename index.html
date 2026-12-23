@@ -216,11 +216,11 @@
 
       function buildRouteUrl(name, lat, lon) {
         return (
-          "tmap://route?rGoName=" +
+          "tmap://route?goalname=" +
           encodeURIComponent(name) +
-          "&rGoX=" +
+          "&goalx=" +
           encodeURIComponent(String(lon)) +
-          "&rGoY=" +
+          "&goaly=" +
           encodeURIComponent(String(lat))
         );
       }
